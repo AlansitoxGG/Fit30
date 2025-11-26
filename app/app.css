@@ -1,15 +1,125 @@
 @import "tailwindcss";
 
-@theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif,
-    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+/* ---------------------------------------
+   RESET Y CONFIGURACIÓN GENERAL
+----------------------------------------*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-html,
-body {
-  @apply bg-white dark:bg-gray-950;
+/* THEME COLORS */
+:root {
+  --bg: #ffffff;
+  --text: #111;
+}
 
-  @media (prefers-color-scheme: dark) {
-    color-scheme: dark;
-  }
+.dark {
+  --bg: #0e0e0e;
+  --text: #f5f5f5;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* ---------------------------------------
+   ESTILOS DE TU APP (SWITCH, TITLES, ETC)
+----------------------------------------*/
+
+.app-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  height: 100vh;
+  padding: 20px;
+}
+
+.title {
+  font-size: 2.2rem;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+/* SWITCH */
+.switch {
+  position: relative;
+  width: 70px;
+  height: 34px;
+  display: inline-block;
+}
+
+.switch input {
+  display: none;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, #f1f1f1, #d5d5d5);
+  border-radius: 30px;
+  transition: 0.4s ease;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 8px;
+}
+
+.dark .slider {
+  background: linear-gradient(135deg, #222, #444);
+}
+
+.icon {
+  font-size: 18px;
+  opacity: 0.5;
+  transition: 0.3s ease;
+}
+
+input:checked + .slider .sun {
+  opacity: 0.2;
+}
+
+input:not(:checked) + .slider .moon {
+  opacity: 0.2;
+}
+
+.slider::before {
+  content: "";
+  position: absolute;
+  height: 26px;
+  width: 26px;
+  left: 4px;
+  bottom: 4px;
+  background: var(--text);
+  border-radius: 50%;
+  transition: 0.4s ease;
+}
+
+input:checked + .slider::before {
+  transform: translateX(36px);
+}
+
+/* ---------------------------------------
+   ESTILOS DEL TEMPLATE DE REACT ROUTER
+----------------------------------------*/
+
+a {
+  @apply text-blue-700 dark:text-blue-500;
+}
+
+nav {
+  @apply rounded-3xl border border-gray-200 p-6 dark:border-gray-700;
+}
+
+nav ul li a {
+  @apply flex items-center gap-3 p-3 leading-normal hover:underline;
 }
